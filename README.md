@@ -39,7 +39,6 @@ Chỉ upload đúng các file sau (không thêm thứ khác):
 ```
 modinfo.lua
 modmain.lua
-modmain.lua
 vietnamese.po
 DST_Vietnamese.tex
 DST_Vietnamese.xml

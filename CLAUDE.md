@@ -18,7 +18,11 @@ python3 tools/quality_check.py vietnamese.po --format-only
 python3 tools/sync_check.py game_source/strings.pot vietnamese.po --output-dir sync_reports/
 ```
 
-### Sync files to the clean upload directory
+### Upload mod to Steam Workshop
+
+The clean upload directory is `/Users/kimdat546/Desktop/dst-viet-mod/`. It contains only the files needed for Workshop.
+
+**Step 1 — Sync files to the clean upload directory:**
 ```bash
 rsync -av \
   modinfo.lua modmain.lua vietnamese.po \
@@ -29,7 +33,16 @@ rsync -av \
 rsync -av --delete scripts/ /Users/kimdat546/Desktop/dst-viet-mod/scripts/
 ```
 
-After syncing, update `version` and `description` in `/Users/kimdat546/Desktop/dst-viet-mod/modinfo.lua` before uploading.
+**Step 2 — Update version in** `/Users/kimdat546/Desktop/dst-viet-mod/modinfo.lua`:
+- `version` → increment (e.g. `"2026.2"` → `"2026.3"`)
+- `description` → update the "Cập nhật lần cuối ngày..." date line
+
+**Step 3 — Upload via Don't Starve Mod Tools:**
+1. Steam → Library → **Don't Starve Mod Tools** → Play
+2. Select **Upload Existing Mod**
+3. Choose folder: `/Users/kimdat546/Desktop/dst-viet-mod/`
+4. Enter Workshop ID: `3683660917`
+5. Click **Upload**
 
 ### Get a new strings.pot after a game update
 Extract from: `~/Library/Application Support/Steam/steamapps/common/Don't Starve Together/dontstarve_steam.app/Contents/data/databundles/scripts.zip`
